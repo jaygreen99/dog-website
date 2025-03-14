@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Lovers Hub</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        header {
+            position: absolute;
+            width: 100%;
+            padding: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+        }
+        .mainstage {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .mainstage video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .mainstage .content {
+            position: relative;
+            font-size: 64px;
+            font-weight: bold;
+            max-width: 900px;
+            z-index: 1;
+        }
+        .modules {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .module {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .module.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .module img {
+            width: 45%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .module .text {
+            width: 45%;
+            font-size: 24px;
+            font-weight: 400;
+        }
+        .parallax {
+            background-image: url('https://as2.ftcdn.net/v2/jpg/01/89/47/25/1000_F_189472519_5qrxIMDEEYOfknudMBG6rh9OnGNbxFdt.jpg');
+            height: 400px;
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            margin: 60px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>Dog Lovers Hub</header>
+    
+    <div class="mainstage">
+        <video autoplay muted loop>
+            <source src="https://videos.pexels.com/video-files/1123272/1123272-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+        <div class="content">Your Best Friend Awaits</div>
+    </div>
+    
+    <div class="modules">
+        <div class="module">
+            <img src="https://t4.ftcdn.net/jpg/02/42/87/61/240_F_242876137_ItIHltC6kO78qStLRgVlickNmnhW828H.jpg" alt="Happy Dog">
+            <div class="text">Dogs bring joy, love, and companionship. Find out why they make the perfect pets.</div>
+        </div>
+        <div class="module">
+            <div class="text">Discover different breeds, their personalities, and which one suits your lifestyle.</div>
+            <img src="https://as2.ftcdn.net/v2/jpg/00/24/85/45/1000_F_24854585_YrEkKKtmOIoZbq8MT8JOfqoAdahpV8Qt.jpg" alt="Different Dog Breeds">
+        </div>
+        <div class="module">
+            <img src="https://as1.ftcdn.net/v2/jpg/02/94/41/12/1000_F_294411202_GAGqtdy9EjlcGqwoQd2noZ5HiZaf7hQE.jpg" alt="Rescue Shelter">
+            <div class="text">Support rescue shelters and give a loving home to dogs in need.</div>
+        </div>
+    </div>
+    
+    <div class="parallax"></div>
+    
+    <script>
+        document.addEventListener("scroll", function() {
+            let modules = document.querySelectorAll(".module");
+            modules.forEach(module => {
+                let rect = module.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.75) {
+                    module.classList.add("visible");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
