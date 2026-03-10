@@ -3,126 +3,826 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dog Lovers Hub</title>
+    <title>Pawsome — Find Your Perfect Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #fafafa;
+            --gray-100: #f4f4f5;
+            --gray-200: #e4e4e7;
+            --gray-500: #71717a;
+            --gray-800: #27272a;
+            --accent: #ff6b35;
+            --accent-muted: #fff0ea;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 40px;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f5f5f7;
-            color: #1d1d1f;
-            text-align: center;
+            font-family: var(--font-body);
+            background-color: var(--white);
+            color: var(--black);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        header {
-            position: absolute;
+
+        /* ── NAV ─────────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 20px 0;
-            font-size: 24px;
-            font-weight: bold;
-            color: white;
-            z-index: 10;
+            z-index: 100;
+            padding: 20px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.4s var(--ease-out-expo), backdrop-filter 0.4s;
         }
-        .mainstage {
+        nav.scrolled {
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 14px 48px;
+        }
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 100px;
+            transition: opacity 0.2s !important;
+        }
+        .nav-cta:hover { opacity: 0.85; }
+
+        /* ── HERO ────────────────────────────────────────────── */
+        .hero {
             position: relative;
             width: 100%;
             height: 100vh;
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
             overflow: hidden;
+        }
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10,10,10,0.35) 0%,
+                rgba(10,10,10,0.55) 60%,
+                rgba(10,10,10,0.85) 100%
+            );
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: rgba(255,255,255,0.9);
+        }
+        .hero-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(52px, 8vw, 100px);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 400;
+            color: rgba(255,255,255,0.7);
+            max-width: 520px;
+            line-height: 1.65;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255,107,53,0.4);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s, transform 0.2s var(--ease-out-expo);
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-2px);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            animation: scroll-anim 2s infinite;
+        }
+        @keyframes scroll-anim {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.01% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ── STATS BAR ───────────────────────────────────────── */
+        .stats-bar {
+            background: var(--black);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 0 24px;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+        .stat-num span { color: var(--accent); }
+        .stat-label {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--gray-500);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        /* ── SECTION SHARED ──────────────────────────────────── */
+        .section { padding: 120px 48px; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--black);
+        }
+        .section-subtitle {
+            margin-top: 16px;
+            font-size: 18px;
+            color: var(--gray-500);
+            line-height: 1.65;
+            max-width: 540px;
+        }
+
+        /* ── FEATURES GRID ───────────────────────────────────── */
+        .features-section { background: var(--white); }
+        .features-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            margin-bottom: 64px;
+            flex-wrap: wrap;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .feature-card {
+            background: var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+        }
+        .feature-card:nth-child(2) { transition-delay: 0.08s; }
+        .feature-card:nth-child(3) { transition-delay: 0.16s; }
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .feature-card p {
+            font-size: 15px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+        .feature-link {
+            margin-top: auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+        .feature-link:hover { gap: 10px; }
+
+        /* ── ALTERNATING MODULES ─────────────────────────────── */
+        .modules-section { background: var(--gray-100); }
+        .module-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 120px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+        .module-pair.visible { opacity: 1; transform: translateY(0); }
+        .module-pair:last-child { margin-bottom: 0; }
+        .module-pair.reverse { direction: rtl; }
+        .module-pair.reverse > * { direction: ltr; }
+        .module-img-wrap {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+        .module-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+        .module-img-wrap:hover img { transform: scale(1.04); }
+        .module-img-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+        .badge-icon { font-size: 22px; }
+        .badge-text-label { font-size: 11px; color: var(--gray-500); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+        .badge-text-value { font-size: 15px; font-weight: 700; color: var(--black); margin-top: 2px; }
+        .module-text { display: flex; flex-direction: column; gap: 24px; }
+        .module-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        .module-text p { font-size: 17px; color: var(--gray-500); line-height: 1.75; }
+        .module-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+        .chip {
+            padding: 8px 16px;
+            background: var(--white);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-800);
+            border: 1px solid var(--gray-200);
+        }
+
+        /* ── PARALLAX QUOTE ──────────────────────────────────── */
+        .quote-section {
+            position: relative;
+            height: 480px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            color: white;
+            overflow: hidden;
         }
-        .mainstage video {
+        .quote-bg {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: -1;
+            inset: 0;
+            background-image: url('https://as2.ftcdn.net/v2/jpg/01/89/47/25/1000_F_189472519_5qrxIMDEEYOfknudMBG6rh9OnGNbxFdt.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
         }
-        .mainstage .content {
-            position: relative;
-            font-size: 64px;
-            font-weight: bold;
-            max-width: 900px;
+        .quote-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,10,0.72);
             z-index: 1;
         }
-        .modules {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
         }
-        .module {
+        .quote-content blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            max-width: 800px;
+        }
+        .quote-content blockquote em {
+            font-style: normal;
+            color: var(--accent);
+        }
+        .quote-attr {
+            margin-top: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ── CTA SECTION ─────────────────────────────────────── */
+        .cta-section {
+            background: var(--black);
+            padding: 120px 48px;
+            text-align: center;
+        }
+        .cta-inner {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+        .cta-section .section-title { color: var(--white); }
+        .cta-section .section-subtitle { color: var(--gray-500); margin: 0 auto; }
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            max-width: 460px;
+        }
+        .cta-input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06);
+            color: var(--white);
+            font-size: 15px;
+            font-family: var(--font-body);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .cta-input::placeholder { color: rgba(255,255,255,0.3); }
+        .cta-input:focus { border-color: var(--accent); }
+        .cta-form .btn-primary { white-space: nowrap; flex-shrink: 0; }
+        .cta-note { font-size: 13px; color: var(--gray-500); }
+
+        /* ── FOOTER ──────────────────────────────────────────── */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 48px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            margin-bottom: 60px;
+            gap: 24px;
+        }
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+        .footer-logo span { color: var(--accent); }
+        .footer-copy { font-size: 13px; color: var(--gray-500); }
+        .footer-links { display: flex; gap: 28px; list-style: none; }
+        .footer-links a {
+            font-size: 13px;
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--white); }
+
+        /* ── ANIMATION HELPERS ───────────────────────────────── */
+        .fade-up {
             opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
         }
-        .module.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ──────────────────────────────────────── */
+        @media (max-width: 900px) {
+            nav { padding: 18px 24px; }
+            nav.scrolled { padding: 12px 24px; }
+            .nav-links { display: none; }
+            .stats-bar { grid-template-columns: repeat(3, 1fr); padding: 32px 24px; }
+            .section { padding: 80px 24px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .module-pair { grid-template-columns: 1fr; gap: 40px; }
+            .module-pair.reverse { direction: ltr; }
+            .features-header { flex-direction: column; align-items: flex-start; }
+            .cta-section { padding: 80px 24px; }
+            .cta-form { flex-direction: column; }
+            footer { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
         }
-        .module img {
-            width: 45%;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        .module .text {
-            width: 45%;
-            font-size: 24px;
-            font-weight: 400;
-        }
-        .parallax {
-            background-image: url('https://as2.ftcdn.net/v2/jpg/01/89/47/25/1000_F_189472519_5qrxIMDEEYOfknudMBG6rh9OnGNbxFdt.jpg');
-            height: 400px;
-            background-attachment: fixed;
-            background-position: center;
-            background-size: cover;
-            margin: 60px 0;
+        @media (max-width: 600px) {
+            .stats-bar { grid-template-columns: 1fr; gap: 32px; }
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 32px; }
+            .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
         }
     </style>
 </head>
 <body>
-    <header>Dog Lovers Hub</header>
-    
-    <div class="mainstage">
-        <video autoplay muted loop>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nav-logo">Paw<span>some</span></div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#breeds">Breeds</a></li>
+            <li><a href="#rescue">Rescue</a></li>
+            <li><a href="#" class="nav-cta">Adopt Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <video autoplay muted loop playsinline>
             <source src="https://videos.pexels.com/video-files/1123272/1123272-hd_1920_1080_30fps.mp4" type="video/mp4">
         </video>
-        <div class="content">Your Best Friend Awaits</div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="hero-badge-dot"></div>
+                Over 10,000 dogs rehomed this year
+            </div>
+            <h1>Your Best Friend<br><em>Awaits.</em></h1>
+            <p>Find, adopt, and fall in love with a dog that perfectly matches your lifestyle and home.</p>
+            <div class="hero-actions">
+                <a href="#features" class="btn-primary">
+                    Find a Dog
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="#rescue" class="btn-outline">Learn About Rescue</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num">340<span>+</span></div>
+            <div class="stat-label">Breeds catalogued</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">10<span>k+</span></div>
+            <div class="stat-label">Successful adoptions</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">98<span>%</span></div>
+            <div class="stat-label">Happy owners</div>
+        </div>
     </div>
-    
-    <div class="modules">
-        <div class="module">
-            <img src="https://t4.ftcdn.net/jpg/02/42/87/61/240_F_242876137_ItIHltC6kO78qStLRgVlickNmnhW828H.jpg" alt="Happy Dog">
-            <div class="text">Dogs bring joy, love, and companionship. Find out why they make the perfect pets.</div>
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+        <div class="section-inner">
+            <div class="features-header">
+                <div>
+                    <div class="section-tag fade-up">Why Pawsome</div>
+                    <h2 class="section-title fade-up">Everything you need<br>to find your match.</h2>
+                </div>
+                <p class="section-subtitle fade-up">From choosing the right breed to understanding care needs, we guide you every step of the way.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐾</div>
+                    <h3>Breed Matching</h3>
+                    <p>Answer a few questions and discover breeds that fit your energy level, living space, and lifestyle perfectly.</p>
+                    <a href="#" class="feature-link">Explore breeds <span>→</span></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Rescue Network</h3>
+                    <p>Connect directly with verified shelters and rescue organizations across the country to find your forever friend.</p>
+                    <a href="#" class="feature-link">View rescues <span>→</span></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Care Guides</h3>
+                    <p>Expert-written articles on nutrition, training, health, and enrichment to keep your pup thriving at every stage.</p>
+                    <a href="#" class="feature-link">Read guides <span>→</span></a>
+                </div>
+            </div>
         </div>
-        <div class="module">
-            <div class="text">Discover different breeds, their personalities, and which one suits your lifestyle.</div>
-            <img src="https://as2.ftcdn.net/v2/jpg/00/24/85/45/1000_F_24854585_YrEkKKtmOIoZbq8MT8JOfqoAdahpV8Qt.jpg" alt="Different Dog Breeds">
+    </section>
+
+    <!-- MODULES -->
+    <section class="section modules-section" id="breeds">
+        <div class="section-inner">
+            <div class="section-tag fade-up">Their Story</div>
+            <h2 class="section-title fade-up" style="margin-bottom: 80px;">Dogs that change<br>everything.</h2>
+
+            <div class="module-pair">
+                <div class="module-img-wrap">
+                    <img src="https://t4.ftcdn.net/jpg/02/42/87/61/240_F_242876137_ItIHltC6kO78qStLRgVlickNmnhW828H.jpg" alt="Happy Dog">
+                    <div class="module-img-badge">
+                        <div class="badge-icon">😊</div>
+                        <div>
+                            <div class="badge-text-label">Happiness Rate</div>
+                            <div class="badge-text-value">Proven 100%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-text">
+                    <div class="section-tag">Companionship</div>
+                    <h2>Joy you can feel<br>every single day.</h2>
+                    <p>Dogs bring unconditional love and a special kind of happiness that is impossible to replicate. Studies show dog owners experience lower stress levels and greater overall well-being.</p>
+                    <div class="module-chips">
+                        <span class="chip">Stress Relief</span>
+                        <span class="chip">Emotional Support</span>
+                        <span class="chip">Better Sleep</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="align-self:flex-start">Meet Happy Dogs</a>
+                </div>
+            </div>
+
+            <div class="module-pair reverse" id="rescue">
+                <div class="module-img-wrap">
+                    <img src="https://as2.ftcdn.net/v2/jpg/00/24/85/45/1000_F_24854585_YrEkKKtmOIoZbq8MT8JOfqoAdahpV8Qt.jpg" alt="Dog Breeds">
+                    <div class="module-img-badge">
+                        <div class="badge-icon">🐕</div>
+                        <div>
+                            <div class="badge-text-label">Breeds Available</div>
+                            <div class="badge-text-value">340+ Breeds</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-text">
+                    <div class="section-tag">Breed Explorer</div>
+                    <h2>Find your perfect<br>personality match.</h2>
+                    <p>Whether you want a laid-back lap dog or an active adventure partner, our breed explorer helps you find the ideal fit for your home and lifestyle.</p>
+                    <div class="module-chips">
+                        <span class="chip">Filter by Size</span>
+                        <span class="chip">Energy Level</span>
+                        <span class="chip">Kid Friendly</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="align-self:flex-start">Explore Breeds</a>
+                </div>
+            </div>
+
+            <div class="module-pair">
+                <div class="module-img-wrap">
+                    <img src="https://as1.ftcdn.net/v2/jpg/02/94/41/12/1000_F_294411202_GAGqtdy9EjlcGqwoQd2noZ5HiZaf7hQE.jpg" alt="Rescue Shelter">
+                    <div class="module-img-badge">
+                        <div class="badge-icon">🏠</div>
+                        <div>
+                            <div class="badge-text-label">Waiting for You</div>
+                            <div class="badge-text-value">2,400 Dogs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-text">
+                    <div class="section-tag">Rescue & Adopt</div>
+                    <h2>Give a home to<br>someone who needs one.</h2>
+                    <p>Thousands of wonderful dogs are in shelters right now, waiting for a second chance. Adopting a rescue dog is one of the most rewarding things you can do.</p>
+                    <div class="module-chips">
+                        <span class="chip">Local Shelters</span>
+                        <span class="chip">Senior Dogs</span>
+                        <span class="chip">Special Needs</span>
+                    </div>
+                    <a href="#" class="btn-primary" style="align-self:flex-start">Adopt a Rescue</a>
+                </div>
+            </div>
         </div>
-        <div class="module">
-            <img src="https://as1.ftcdn.net/v2/jpg/02/94/41/12/1000_F_294411202_GAGqtdy9EjlcGqwoQd2noZ5HiZaf7hQE.jpg" alt="Rescue Shelter">
-            <div class="text">Support rescue shelters and give a loving home to dogs in need.</div>
+    </section>
+
+    <!-- PARALLAX QUOTE -->
+    <div class="quote-section">
+        <div class="quote-bg"></div>
+        <div class="quote-overlay"></div>
+        <div class="quote-content fade-up">
+            <blockquote>"The world would be a <em>nicer place</em> if everyone had the ability to love as unconditionally as a dog."</blockquote>
+            <p class="quote-attr">— M.K. Clinton, The Returns</p>
         </div>
     </div>
-    
-    <div class="parallax"></div>
-    
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-inner">
+            <div class="section-tag" style="color: var(--accent);">Stay Connected</div>
+            <h2 class="section-title">Ready to find<br>your best friend?</h2>
+            <p class="section-subtitle">Get weekly breed spotlights, adoption stories, and care tips delivered to your inbox.</p>
+            <form class="cta-form" onsubmit="return false">
+                <input class="cta-input" type="email" placeholder="your@email.com">
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+            <p class="cta-note">No spam. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">Paw<span>some</span></div>
+        <p class="footer-copy">© 2026 Pawsome. All rights reserved.</p>
+        <ul class="footer-links">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </footer>
+
     <script>
-        document.addEventListener("scroll", function() {
-            let modules = document.querySelectorAll(".module");
-            modules.forEach(module => {
-                let rect = module.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.75) {
-                    module.classList.add("visible");
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // Intersection Observer for all animated elements
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
                 }
             });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up, .feature-card, .module-pair').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stagger feature cards
+        document.querySelectorAll('.feature-card').forEach((card, i) => {
+            card.style.transitionDelay = `${i * 80}ms`;
+        });
+
+        // Module pairs stagger
+        document.querySelectorAll('.module-pair').forEach((pair, i) => {
+            pair.style.transitionDelay = `${i * 60}ms`;
         });
     </script>
 </body>
